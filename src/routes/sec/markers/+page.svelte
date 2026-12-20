@@ -112,8 +112,10 @@
 				successDialog.close();
 				goto(resolve('/sec'), { replaceState: true });
 			}}
-			class="modal-action btn btn-info">Ok</button
+			class="modal-action btn btn-info"
 		>
+			Ok
+		</button>
 	</div>
 </dialog>
 
@@ -130,8 +132,10 @@
 				errorDialog.close();
 				goto(resolve('/sec'), { replaceState: true });
 			}}
-			class="modal-action btn btn-info">Ok</button
+			class="modal-action btn btn-info"
 		>
+			Ok
+		</button>
 	</div>
 </dialog>
 
@@ -175,31 +179,31 @@
 			<!--<tr class={checkForFloorChange(endPoint.floor) + 'hover'}>-->
 			<tr class="hover">
 				<td class="text-xl text-primary">{endPoint.floor}</td>
-				<td class=""
-					><select
+				<td class="">
+					<select
 						id="icon"
 						bind:value={endPoint.new_building_location}
 						class="select select-bordered w-full max-w-xs"
 					>
 						{#each buildingLocationsList as buildingLocation}
 							{#if endPoint.icon === buildingLocation.name}
-								<option value={buildingLocation.name} selected
-									>{buildingLocation.displayName}</option
-								>
+								<option value={buildingLocation.name} selected>
+									{buildingLocation.displayName}
+								</option>
 							{:else}
 								<option value={buildingLocation.name}>{buildingLocation.displayName}</option>
 							{/if}
 						{/each}
-					</select></td
-				>
-				<td
-					><input
+					</select>
+				</td>
+				<td>
+					<input
 						type="text"
 						maxlength="50"
 						bind:value={endPoint.new_display_name}
 						class="input input-bordered"
-					/></td
-				>
+					/>
+				</td>
 				<td>
 					<select
 						id="icon"
@@ -241,11 +245,11 @@
 	</tbody>
 	<tfoot>
 		<tr>
-			<td colspan="2"
-				><button onclick={() => saveChanges(true)} class="btn btn-success">Uložit změny</button>
-			</td><td colspan="2"
-				><button onclick={cancelChanges} class="btn btn-error">Zrušit změny</button>
-			</td></tr
-		>
+			<td colspan="2">
+				<button onclick={() => saveChanges(true)} class="btn btn-success">Uložit změny</button>
+			</td><td colspan="2">
+				<button onclick={cancelChanges} class="btn btn-error">Zrušit změny</button>
+			</td>
+		</tr>
 	</tfoot>
 </table>

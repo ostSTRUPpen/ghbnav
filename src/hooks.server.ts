@@ -1,5 +1,5 @@
-import { sequence } from '@sveltejs/kit/hooks';
-import { redirect, type Handle, type RequestEvent } from '@sveltejs/kit';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
+import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { getDatabase } from '$lib/server/database';
 import { SESSION_COOKIE_NAME, validateSession } from '$lib/functions/userLoginsManagement.server';
 

@@ -112,8 +112,10 @@
 				successDialog.close();
 				goto(resolve('/sec'), { replaceState: true });
 			}}
-			class="modal-action btn btn-info">Ok</button
+			class="modal-action btn btn-info"
 		>
+			Ok
+		</button>
 	</div>
 </dialog>
 
@@ -132,8 +134,10 @@
 				errorDialog.close();
 				goto(resolve('/sec'), { replaceState: true });
 			}}
-			class="modal-action btn btn-info">Ok</button
+			class="modal-action btn btn-info"
 		>
+			Ok
+		</button>
 	</div>
 </dialog>
 
@@ -160,8 +164,9 @@
 							<select bind:value={path.start_node} class="select select-bordered w-full max-w-xs">
 								{#each preparedLocations as location}
 									{#if location.can_nav !== false}
-										<option disabled={location.disabled} value={location.id}>{location.name}</option
-										>
+										<option disabled={location.disabled} value={location.id}>
+											{location.name}
+										</option>
 									{/if}
 								{/each}
 							</select>
@@ -170,8 +175,9 @@
 							<select bind:value={path.end_node} class="select select-bordered w-full max-w-xs">
 								{#each preparedLocations as location}
 									{#if location.can_nav !== false}
-										<option disabled={location.disabled} value={location.id}>{location.name}</option
-										>
+										<option disabled={location.disabled} value={location.id}>
+											{location.name}
+										</option>
 									{/if}
 								{/each}
 							</select>
@@ -179,26 +185,26 @@
 						<td>
 							<p class="text-md">{path.position}</p>
 						</td>
-						<td
-							><input
+						<td>
+							<input
 								type="checkbox"
 								class="checkbox checked:checkbox-error"
 								bind:checked={path.hidden}
-							/></td
-						>
+							/>
+						</td>
 					</tr>
 				{/each}
 			</tbody>
 			<tfoot>
 				<tr>
-					<td colspan="2"
-						><button onclick={() => savePresetPathsChanges()} class="btn btn-success"
-							>Uložit změny</button
-						>
-					</td><td colspan="2"
-						><button onclick={cancelChanges} class="btn btn-error">Zrušit změny</button>
-					</td></tr
-				>
+					<td colspan="2">
+						<button onclick={() => savePresetPathsChanges()} class="btn btn-success">
+							Uložit změny
+						</button>
+					</td><td colspan="2">
+						<button onclick={cancelChanges} class="btn btn-error">Zrušit změny</button>
+					</td>
+				</tr>
 			</tfoot>
 		</table>
 	</div>
@@ -259,22 +265,24 @@
 						<td>{path.start_name}</td>
 						<td>{path.end_name}</td>
 						<td>{path.count}</td>
-						<td
-							><input
+						<td>
+							<input
 								type="checkbox"
 								class="checkbox checked:checkbox-error"
 								bind:checked={path.hidden}
 								onclick={() => updatePathVisibility(path.id, !path.hidden)}
-							/></td
-						>
-						<td
-							><button
+							/>
+						</td>
+						<td>
+							<button
 								class="btn btn-error"
 								onclick={() => {
 									deleteStoredPath(path.id);
-								}}>Vymazat</button
-							></td
-						>
+								}}
+							>
+								Vymazat
+							</button>
+						</td>
 					</tr>
 				{/each}
 			</tbody>
@@ -282,9 +290,9 @@
 		{#if staticSettings.storeDynamicPaths}
 			<a href="/sec/paths/all" class="text-2xl link link-secondary">Zobrazit všechny cesty</a>
 		{:else}
-			<button onclick={handleAllPathsLink} class="text-2xl link link-secondary"
-				>Zobrazit všechny cesty</button
-			>
+			<button onclick={handleAllPathsLink} class="text-2xl link link-secondary">
+				Zobrazit všechny cesty
+			</button>
 		{/if}
 	</div>
 </div>

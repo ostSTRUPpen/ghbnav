@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { createQrSvgDataUrl } from '@svelte-put/qr';
-	import { PUBLIC_QR_CODE_URL } from '$env/static/public';
+	import { PUBLIC_QR_CODE_URL } from '$app/env/public';
 	import qrIconDataUrl from '$lib/images/qr_icon.png?inline';
 
 	interface Props {

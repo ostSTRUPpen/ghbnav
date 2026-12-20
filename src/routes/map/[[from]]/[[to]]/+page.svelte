@@ -368,8 +368,7 @@
 		if (startId && endId) {
 			void goto(resolve('/map/[[from]]/[[to]]', { from: startId, to: endId }), {
 				replaceState: true,
-				noScroll: true,
-				keepFocus: true
+				reset: false
 			});
 			return;
 		}
@@ -377,13 +376,12 @@
 		if (startId) {
 			void goto(resolve('/map/[[from]]/[[to]]', { from: startId }), {
 				replaceState: true,
-				noScroll: true,
-				keepFocus: true
+				reset: false
 			});
 			return;
 		}
 
-		void goto(resolve('/map'), { replaceState: true, noScroll: true, keepFocus: true });
+		void goto(resolve('/map/[[from]]/[[to]]', {}), { replaceState: true, reset: false });
 	}
 
 	function resizeMap(): void {

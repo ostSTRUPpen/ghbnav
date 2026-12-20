@@ -40,8 +40,10 @@
 				errorDialog.close();
 				goto(`/sec`, { replaceState: true });
 			}}
-			class="modal-action btn btn-info">Ok</button
+			class="modal-action btn btn-info"
 		>
+			Ok
+		</button>
 	</div>
 </dialog>
 <div class="px-5 print:hidden">

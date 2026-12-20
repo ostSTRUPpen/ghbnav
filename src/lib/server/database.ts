@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import postgres, { type Sql } from 'postgres';
 
 type PostgresSslMode = 'allow' | 'prefer' | 'require' | 'verify-full';
@@ -7,7 +7,7 @@ interface DatabaseGlobal {
 	ghbnavDatabase?: Sql;
 }
 
-function requiredEnvironment(name: string): string {
+function requiredEnvironment(name: keyof typeof env): string {
 	const value = env[name];
 	if (!value) throw new Error(`Missing required database environment variable: ${name}`);
 	return value;

@@ -18,3 +18,4 @@ postgres_server.bat
 .dev
 docker
 db
+.nvim

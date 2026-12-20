@@ -31,12 +31,51 @@ test('homepage renders navigation data and opens a selected route', async ({ pag
 	await page.keyboard.press('Escape');
 
 	await selectLocation(page, '#from', START_NAME);
+	await expect(navigateButton).toBeDisabled();
 	await selectLocation(page, '#to', END_NAME);
 	await expect(navigateButton).toBeEnabled();
 
 	await navigateButton.click();
 	await expect(page).toHaveURL(`/map/${START_ID}/${END_ID}`);
 	await expect(page.locator('#map')).toBeVisible();
+});
+
+test('a preset route can be opened and cleared without reloading the map', async ({ page }) => {
+	await page.goto('/');
+	await waitForHydration(page);
+	await dismissCookieBanner(page);
+	const preset = page
+		.getByRole('row')
+		.filter({ hasText: START_NAME })
+		.filter({ hasText: END_NAME });
+	await preset.getByRole('button', { name: 'Navigovat' }).click();
+	await expect(page).toHaveURL(`/map/${START_ID}/${END_ID}`);
+
+	const map = page.locator('#map');
+	const route = map.locator('.leaflet-overlay-pane path');
+	await expect(route.first()).toHaveAttribute('d', /.+/);
+	await map.evaluate((element) => element.setAttribute('data-e2e-map', 'original'));
+	await page.getByRole('button', { name: 'Vymazat navigaci' }).click();
+	await expect(page).toHaveURL('/map');
+	await expect(map).toHaveAttribute('data-e2e-map', 'original');
+	await expect(route).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Navigovat', exact: true })).toBeDisabled();
+});
+
+test('only anonymous navigation responses can be shared by the CDN', async ({ request }) => {
+	for (const url of ['/', '/map']) {
+		const anonymous = await request.get(url);
+		expect(anonymous.status(), url).toBe(200);
+		expect(anonymous.headers()['vercel-cache-tag']).toBe('ghbnav-public-navigation');
+		expect(anonymous.headers()['vercel-cdn-cache-control']).toContain('public');
+
+		const personalized = await request.get(url, { headers: { Cookie: 'theme=ghb_dark' } });
+		expect(personalized.status(), url).toBe(200);
+		expect(personalized.headers()['cache-control']).toContain('no-store');
+		expect(personalized.headers()['cdn-cache-control']).toContain('private');
+		expect(personalized.headers()['vercel-cdn-cache-control']).toContain('no-store');
+		expect(personalized.headers()['vercel-cache-tag']).toBeUndefined();
+	}
 });
 
 test('dark-mode switch is rendered correctly before JavaScript starts', async ({

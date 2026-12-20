@@ -145,9 +145,9 @@
 				{/each}
 			</select>
 			<br />
-			<button onclick={navFromTo} disabled={isDisabled} class="btn btn-secondary"
-				>Vytisknout QR kódy</button
-			>
+			<button onclick={navFromTo} disabled={isDisabled} class="btn btn-secondary">
+				Vytisknout QR kódy
+			</button>
 		</div>
 	{:else}
 		<div>
@@ -178,9 +178,9 @@
 				{/each}
 			</select>
 			<br />
-			<button onclick={navFromTo} disabled={isDisabled} class="btn btn-secondary"
-				>Vytisknout QR kódy</button
-			>
+			<button onclick={navFromTo} disabled={isDisabled} class="btn btn-secondary">
+				Vytisknout QR kódy
+			</button>
 		</div>
 	{/if}
 </div>
