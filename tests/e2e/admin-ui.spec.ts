@@ -32,22 +32,17 @@ async function expectGeneratedQr(image: Locator, expectedUrl: string) {
 	await expect(image).toBeVisible();
 	await expect(image).toHaveAttribute('data-qr-url', expectedUrl);
 
-	const qr = await image.evaluate(async (element) => {
-		const imageElement = element as HTMLImageElement;
-		const svg = await (await fetch(imageElement.src)).text();
-		return {
-			complete: imageElement.complete,
-			naturalWidth: imageElement.naturalWidth,
-			source: imageElement.src,
-			svg
-		};
+	const qr = await image.evaluate(async (element: HTMLImageElement) => {
+		await element.decode();
+		return { naturalWidth: element.naturalWidth, source: element.src };
 	});
 
-	expect(qr.complete).toBe(true);
 	expect(qr.naturalWidth).toBeGreaterThan(0);
-	expect(qr.source).toMatch(/^data:image\/svg\+xml/);
-	expect(qr.svg).toContain('<svg');
-	expect(qr.svg).toContain('data:image/png');
+	const [format, payload] = qr.source.split(',');
+	expect(format).toBe('data:image/svg+xml;base64');
+	const svg = Buffer.from(payload, 'base64').toString('utf8');
+	expect(svg).toContain('<svg');
+	expect(svg).toContain('data:image/png');
 }
 
 test('secured group rows can be reordered with drag and drop and persisted', async ({ page }) => {

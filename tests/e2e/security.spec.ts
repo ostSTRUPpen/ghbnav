@@ -11,6 +11,33 @@ const securedPages = [
 	'/sec/groups'
 ];
 
+function expectSecurityHeaders(headers: Record<string, string>) {
+	expect(headers['x-frame-options']).toBe('SAMEORIGIN');
+	expect(headers['x-content-type-options']).toBe('nosniff');
+	expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+	expect(headers['permissions-policy']).toContain('camera=()');
+	expect(headers['permissions-policy']).toContain('microphone=()');
+	expect(headers['permissions-policy']).toContain('geolocation=()');
+
+	const policy = headers['content-security-policy'];
+	expect(policy).toContain("default-src 'self'");
+	expect(policy).toContain("frame-ancestors 'self'");
+	expect(policy).toContain("object-src 'none'");
+	expect(policy).toContain("base-uri 'none'");
+	expect(policy).toContain("form-action 'self'");
+	const scripts = policy.split(';').find((rule) => rule.trim().startsWith('script-src '));
+	expect(scripts).toContain("'sha256-");
+	expect(scripts).not.toMatch(/unsafe-inline|unsafe-eval|nonce-/);
+}
+
+test('public pages enforce security headers and a cacheable script policy', async ({ request }) => {
+	for (const url of ['/', '/map', '/auth', '/changelog']) {
+		const response = await request.get(url);
+		expect(response.status(), url).toBe(200);
+		expectSecurityHeaders(response.headers());
+	}
+});
+
 test('anonymous requests cannot read secured pages', async ({ request }) => {
 	for (const url of securedPages) {
 		const response = await request.get(url, { maxRedirects: 0 });
@@ -81,6 +108,7 @@ test('local test user can open read-only admin UI and log out', async ({ page })
 
 		await expect(page).toHaveURL('/sec');
 		const securedResponse = await page.reload();
+		expectSecurityHeaders(securedResponse!.headers());
 		expect(securedResponse?.headers()['cache-control']).toContain('private');
 		expect(securedResponse?.headers()['cache-control']).toContain('no-store');
 		await expect(page.getByRole('link', { name: 'Značky' })).toBeVisible();

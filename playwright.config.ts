@@ -21,7 +21,7 @@ export default defineConfig({
 		video: 'off'
 	},
 	webServer: {
-		command: 'npm run dev -- --host 0.0.0.0 --port 4173 --configLoader runner',
+		command: 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',
 		url: baseURL,
 		reuseExistingServer: false,
 		timeout: 120_000,

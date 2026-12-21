@@ -108,7 +108,7 @@
 			return;
 		}
 
-		void goto(resolve('/map'), { replaceState: true });
+		void goto(resolve('/map/[[from]]/[[to]]', {}), { replaceState: true });
 	}
 </script>
 

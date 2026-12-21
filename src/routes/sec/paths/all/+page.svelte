@@ -75,22 +75,24 @@
 						<td>{path.start_name}</td>
 						<td>{path.end_name}</td>
 						<td>{path.count}</td>
-						<td
-							><input
+						<td>
+							<input
 								type="checkbox"
 								class="checkbox checked:checkbox-error"
 								bind:checked={path.hidden}
 								onclick={() => updatePathVisibility(path.id, !path.hidden)}
-							/></td
-						>
-						<td
-							><button
+							/>
+						</td>
+						<td>
+							<button
 								class="btn btn-error"
 								onclick={() => {
 									deleteStoredPath(path.id);
-								}}>Vymazat</button
-							></td
-						>
+								}}
+							>
+								Vymazat
+							</button>
+						</td>
 					</tr>
 				{/each}
 			</tbody>

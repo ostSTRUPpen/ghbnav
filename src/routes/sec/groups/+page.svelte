@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { dndzone, type DndEvent } from 'svelte-dnd-action';
+	import { dndzone, type DndEvent, type DndZoneAttributes } from 'svelte-dnd-action';
 	import { flip } from 'svelte/animate';
+	import { fromAction } from 'svelte/attachments';
 	import { iconImages } from '$lib/data/markerIcons';
 	import { updateGroup } from '$lib/functions/groupsManagementFunctions.js';
 	import { goto } from '$app/navigation';
@@ -30,6 +31,11 @@
 		items = e.detail.items;
 		recountItemPosition(items);
 	}
+
+	const sortEvents: DndZoneAttributes<IconGroup> = {
+		onconsider: handleSort,
+		onfinalize: handleSort
+	};
 
 	async function saveChanges() {
 		loadingDialog.showModal();
@@ -70,8 +76,10 @@
 				successDialog.close();
 				goto(resolve('/sec'), { replaceState: true });
 			}}
-			class="modal-action btn btn-info">Ok</button
+			class="modal-action btn btn-info"
 		>
+			Ok
+		</button>
 	</div>
 </dialog>
 
@@ -90,8 +98,10 @@
 				errorDialog.close();
 				goto(resolve('/sec'), { replaceState: true });
 			}}
-			class="modal-action btn btn-info">Ok</button
+			class="modal-action btn btn-info"
 		>
+			Ok
+		</button>
 	</div>
 </dialog>
 
@@ -111,9 +121,8 @@
 				</tr>
 			</thead>
 			<tbody
-				use:dndzone={{ items, flipDurationMs }}
-				onconsider={handleSort}
-				onfinalize={handleSort}
+				{@attach fromAction(dndzone, () => ({ items, flipDurationMs }))}
+				{...sortEvents}
 				class="w-full text-md md:text-xl"
 			>
 				{#each items as item (item.id)}
@@ -121,14 +130,14 @@
 						animate:flip={{ duration: flipDurationMs }}
 						class="h-25 w-full mx-1 my-1 px-5 py-5 select-none text-md md:text-xl"
 					>
-						<td class="text-md md:text-xl"
-							><input
+						<td class="text-md md:text-xl">
+							<input
 								type="text"
 								bind:value={item.display_name}
 								maxlength="50"
 								class="input input-bordered"
-							/></td
-						>
+							/>
+						</td>
 						<td class="text-md md:text-xl">
 							<select
 								id="icon"
@@ -150,12 +159,12 @@
 			</tbody>
 			<tfoot>
 				<tr>
-					<td colspan="2"
-						><button onclick={saveChanges} class="btn btn-success">Uložit změny</button>
-					</td><td colspan="2"
-						><button onclick={cancelChanges} class="btn btn-error">Zrušit změny</button>
-					</td></tr
-				>
+					<td colspan="2">
+						<button onclick={saveChanges} class="btn btn-success">Uložit změny</button>
+					</td><td colspan="2">
+						<button onclick={cancelChanges} class="btn btn-error">Zrušit změny</button>
+					</td>
+				</tr>
 			</tfoot>
 		</table>
 	</div>
