@@ -18,8 +18,16 @@ function containsPrivateData(event: RequestEvent): boolean {
 	return routeId === '/auth' || routeId.startsWith('/sec') || routeId.startsWith('/api/');
 }
 
-const privateResponseCache: Handle = async ({ event, resolve }) => {
+const responseHeaders: Handle = async ({ event, resolve }) => {
 	const response = await resolve(event);
+	response.headers.set('X-Frame-Options', 'SAMEORIGIN');
+	response.headers.set('X-Content-Type-Options', 'nosniff');
+	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+	response.headers.set(
+		'Permissions-Policy',
+		'camera=(), microphone=(), geolocation=(), payment=()'
+	);
+
 	if (containsPrivateData(event)) {
 		response.headers.set('Cache-Control', 'private, no-store');
 		response.headers.delete('CDN-Cache-Control');
@@ -73,4 +81,4 @@ const colorCheck: Handle = async ({ event, resolve }) => {
 	});
 };
 
-export const handle = sequence(colorCheck, privateResponseCache, databaseConnection, sessionCheck);
+export const handle = sequence(colorCheck, responseHeaders, databaseConnection, sessionCheck);

@@ -8,6 +8,6 @@
 		>
 			vojvol@post.cz
 		</a>).
-		<a href="/changelog" class="link-hover link-primary">Verze&nbsp;5.0.1</a>
+		<a href="/changelog" class="link-hover link-primary">Verze&nbsp;5.0.2</a>
 	</p>
 </div>
